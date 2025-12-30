@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - Zakat & Donation System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css" id="styleCSS">
+</head>
+<body class="islamic-gradient min-h-screen">
+    
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <i class="fas fa-mosque text-blue-600 text-2xl mr-2"></i>
+                    <span class="text-xl font-bold text-gray-800">Zakat & Donation</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span id="userName" class="text-gray-700 font-medium"></span>
+                    <button id="logoutBtn" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition-smooth">
+                        <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Welcome Card -->
+        <div class="bg-white rounded-lg card-shadow p-6 mb-6">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">
+                <i class="fas fa-user-circle text-blue-600 mr-2"></i>Welcome, <span id="welcomeName"></span>
+            </h1>
+            <p class="text-gray-600">Manage your donations and track contributions</p>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+            <div class="bg-white rounded-lg card-shadow p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm">Total Donations</p>
+                        <p id="totalDonations" class="text-3xl font-bold text-blue-600">Rs. 0</p>
+                    </div>
+                    <i class="fas fa-hand-holding-usd text-blue-600 text-4xl"></i>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg card-shadow p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm">Total Count</p>
+                        <p id="donationCount" class="text-3xl font-bold text-green-600">0</p>
+                    </div>
+                    <i class="fas fa-list text-green-600 text-4xl"></i>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg card-shadow p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm">Verified</p>
+                        <p id="verifiedCount" class="text-3xl font-bold text-purple-600">0</p>
+                    </div>
+                    <i class="fas fa-check-circle text-purple-600 text-4xl"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="bg-white rounded-lg card-shadow p-6 mb-6">
+            <div class="flex flex-wrap gap-4">
+                <button id="newDonationBtn" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-smooth font-semibold">
+                    <i class="fas fa-plus-circle mr-2"></i>New Donation
+                </button>
+                <button id="viewCampaignsBtn" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition-smooth font-semibold">
+                    <i class="fas fa-bullhorn mr-2"></i>View Campaigns
+                </button>
+            </div>
+        </div>
+
+        <!-- Donation Modal -->
+        <div id="donationModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+            <div class="bg-white rounded-lg p-8 max-w-md w-full mx-4 max-h-[90vh] overflow-y-auto">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800">
+                        <i class="fas fa-donate text-blue-600 mr-2"></i>Make a Donation
+                    </h2>
+                    <button id="closeModalBtn" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times text-2xl"></i>
+                    </button>
+                </div>
+                
+                <form id="donationForm" class="space-y-4">
+                    <div>
+                        <label class="block text-gray-700 text-sm font-medium mb-2">
+                            <i class="fas fa-money-bill-wave mr-2"></i>Amount (Rs.)
+                        </label>
+                        <input type="number" id="donationAmount" required min="1" step="0.01"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-medium mb-2">
+                            <i class="fas fa-tag mr-2"></i>Donation Type
+                        </label>
+                        <select id="donationType" required
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            <option value="">Select Type</option>
+                            <option value="Zakat">Zakat</option>
+                            <option value="Sadqah">Sadqah</option>
+                            <option value="Fitra">Fitra</option>
+                            <option value="General">General</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-medium mb-2">
+                            <i class="fas fa-folder mr-2"></i>Category
+                        </label>
+                        <select id="donationCategory" required
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            <option value="">Select Category</option>
+                            <option value="Food">Food</option>
+                            <option value="Education">Education</option>
+                            <option value="Medical">Medical</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-medium mb-2">
+                            <i class="fas fa-credit-card mr-2"></i>Payment Method
+                        </label>
+                        <select id="paymentMethod" required
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            <option value="">Select Method</option>
+                            <option value="Cash">Cash</option>
+                            <option value="Bank">Bank</option>
+                            <option value="Online">Online</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-medium mb-2">
+                            <i class="fas fa-bullhorn mr-2"></i>Campaign (Optional)
+                        </label>
+                        <select id="campaignSelect"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            <option value="">No Campaign</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-medium mb-2">
+                            <i class="fas fa-comment mr-2"></i>Notes (Optional)
+                        </label>
+                        <textarea id="donationNotes" rows="3"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"></textarea>
+                    </div>
+                    <button type="submit" 
+                        class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-smooth font-semibold">
+                        <i class="fas fa-paper-plane mr-2"></i>Submit Donation
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Donations List -->
+        <div class="bg-white rounded-lg card-shadow p-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">
+                <i class="fas fa-history text-blue-600 mr-2"></i>My Donations
+            </h2>
+            <div id="donationsList" class="space-y-4">
+                <p class="text-gray-500 text-center py-8">Loading donations...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module">
+        // Get base path for GitHub Pages
+        function getBasePath() {
+            const path = window.location.pathname;
+            const parts = path.split('/').filter(p => p && !p.includes('.html'));
+            return parts.length > 0 ? '/' + parts.join('/') : '';
+        }
+        
+        function getModulePath(modulePath) {
+            const basePath = getBasePath();
+            const cleanPath = modulePath.replace(/^\.?\//, '');
+            return basePath ? `${basePath}/${cleanPath}` : `./${cleanPath}`;
+        }
+        
+        // Fix CSS path
+        const basePath = getBasePath();
+        if (basePath) {
+            const styleLink = document.getElementById('styleCSS');
+            if (styleLink) styleLink.href = `${basePath}/css/style.css`;
+        }
+        
+        console.log('Base path:', basePath);
+        
+        // Import modules with correct paths
+        await import(getModulePath('js/firebase-config.js'));
+        await import(getModulePath('js/utils.js')); // Import utils for path helpers
+        const { checkAuth, getCurrentUser, logout } = await import(getModulePath('js/auth.js'));
+        await import(getModulePath('js/donations.js'));
+
+        // Check auth and setup page
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                // Wait for auth to be ready
+                const user = await checkAuth();
+                const currentUser = getCurrentUser();
+                
+                if (!user || !currentUser) {
+                    console.error('No user found, redirecting to login');
+                    const indexPath = basePath ? `${basePath}/index.html` : 'index.html';
+                    window.location.href = indexPath;
+                    return;
+                }
+
+                console.log('User authenticated:', currentUser.name, currentUser.uid);
+
+                // Display user name
+                const userNameEl = document.getElementById('userName');
+                const welcomeNameEl = document.getElementById('welcomeName');
+                if (userNameEl) userNameEl.textContent = currentUser.name;
+                if (welcomeNameEl) welcomeNameEl.textContent = currentUser.name;
+
+                // Logout
+                const logoutBtn = document.getElementById('logoutBtn');
+                if (logoutBtn) {
+                    logoutBtn.addEventListener('click', async () => {
+                        if (confirm('Logout?')) await logout();
+                    });
+                }
+
+                // Modal handlers
+                const newDonationBtn = document.getElementById('newDonationBtn');
+                if (newDonationBtn) {
+                    newDonationBtn.addEventListener('click', () => {
+                        const modal = document.getElementById('donationModal');
+                        if (modal) modal.classList.remove('hidden');
+                    });
+                }
+
+                const closeModalBtn = document.getElementById('closeModalBtn');
+                if (closeModalBtn) {
+                    closeModalBtn.addEventListener('click', () => {
+                        const modal = document.getElementById('donationModal');
+                        if (modal) modal.classList.add('hidden');
+                    });
+                }
+
+                const donationModal = document.getElementById('donationModal');
+                if (donationModal) {
+                    donationModal.addEventListener('click', (e) => {
+                        if (e.target.id === 'donationModal') {
+                            donationModal.classList.add('hidden');
+                        }
+                    });
+                }
+
+                // View campaigns
+                const viewCampaignsBtn = document.getElementById('viewCampaignsBtn');
+                if (viewCampaignsBtn) {
+                    viewCampaignsBtn.addEventListener('click', () => {
+                        const campaignsPath = basePath ? `${basePath}/campaigns.html` : 'campaigns.html';
+                        window.location.href = campaignsPath;
+                    });
+                }
+
+                console.log('Dashboard initialized successfully');
+            } catch (error) {
+                console.error('Error initializing dashboard:', error);
+                alert('Error loading dashboard. Please refresh the page.');
+            }
+        });
+    </script>
+</body>
+</html>
+

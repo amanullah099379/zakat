@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Zakat & Donation System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css" id="styleCSS">
+</head>
+<body class="islamic-gradient min-h-screen">
+    
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <i class="fas fa-mosque text-blue-600 text-2xl mr-2"></i>
+                    <span class="text-xl font-bold text-gray-800">Admin Dashboard</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span id="adminName" class="text-gray-700 font-medium"></span>
+                    <button id="logoutBtn" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition-smooth">
+                        <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Header -->
+        <div class="bg-white rounded-lg card-shadow p-6 mb-6">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-800 mb-2">
+                        <i class="fas fa-user-shield text-blue-600 mr-2"></i>Admin Panel
+                    </h1>
+                    <p class="text-gray-600">Manage donations, campaigns, and verify contributions</p>
+                </div>
+                <div class="flex gap-4">
+                    <button id="viewDonationsBtn" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-smooth font-semibold">
+                        <i class="fas fa-list mr-2"></i>Donations
+                    </button>
+                    <button id="viewCampaignsBtn" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition-smooth font-semibold">
+                        <i class="fas fa-bullhorn mr-2"></i>Campaigns
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+            <div class="bg-white rounded-lg card-shadow p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm">Total Donations</p>
+                        <p id="totalDonations" class="text-3xl font-bold text-blue-600">Rs. 0</p>
+                    </div>
+                    <i class="fas fa-hand-holding-usd text-blue-600 text-4xl"></i>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg card-shadow p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm">Total Donors</p>
+                        <p id="totalDonors" class="text-3xl font-bold text-green-600">0</p>
+                    </div>
+                    <i class="fas fa-users text-green-600 text-4xl"></i>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg card-shadow p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm">Pending</p>
+                        <p id="pendingCount" class="text-3xl font-bold text-yellow-600">0</p>
+                    </div>
+                    <i class="fas fa-clock text-yellow-600 text-4xl"></i>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg card-shadow p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm">Verified</p>
+                        <p id="verifiedCount" class="text-3xl font-bold text-purple-600">0</p>
+                    </div>
+                    <i class="fas fa-check-circle text-purple-600 text-4xl"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search and Filter Section -->
+        <div id="donationsSection" class="bg-white rounded-lg card-shadow p-6 mb-6">
+            <h2 class="text-xl font-bold text-gray-800 mb-4">
+                <i class="fas fa-search text-blue-600 mr-2"></i>Search & Filter
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                <input type="text" id="searchInput" placeholder="Search by name or email..."
+                    class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                <select id="statusFilter"
+                    class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    <option value="">All Status</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Verified">Verified</option>
+                </select>
+                <select id="typeFilter"
+                    class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    <option value="">All Types</option>
+                    <option value="Zakat">Zakat</option>
+                    <option value="Sadqah">Sadqah</option>
+                    <option value="Fitra">Fitra</option>
+                    <option value="General">General</option>
+                </select>
+                <button id="clearFiltersBtn" class="bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600 transition-smooth">
+                    <i class="fas fa-times mr-2"></i>Clear
+                </button>
+            </div>
+
+            <!-- Donations Table -->
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">
+                <i class="fas fa-list text-blue-600 mr-2"></i>All Donations
+            </h2>
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-700 uppercase">Date</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-700 uppercase">Donor</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-700 uppercase">Type</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-700 uppercase">Category</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-700 uppercase">Amount</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-700 uppercase">Payment</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-700 uppercase">Status</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-700 uppercase">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="donationsTableBody" class="divide-y divide-gray-200">
+                        <tr>
+                            <td colspan="8" class="px-4 py-8 text-center text-gray-500">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Campaigns Section (Hidden by default) -->
+        <div id="campaignsSection" class="hidden">
+            <div class="bg-white rounded-lg card-shadow p-6 mb-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800">
+                        <i class="fas fa-bullhorn text-blue-600 mr-2"></i>Campaigns
+                    </h2>
+                    <button id="createCampaignBtn" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition-smooth font-semibold">
+                        <i class="fas fa-plus-circle mr-2"></i>Create Campaign
+                    </button>
+                </div>
+                <div id="campaignsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Campaigns loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Create Campaign Modal -->
+        <div id="createCampaignModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+            <div class="bg-white rounded-lg p-8 max-w-md w-full mx-4">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800">
+                        <i class="fas fa-plus-circle text-green-600 mr-2"></i>Create Campaign
+                    </h2>
+                    <button id="closeCreateModalBtn" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times text-2xl"></i>
+                    </button>
+                </div>
+                <form id="createCampaignForm" class="space-y-4">
+                    <div>
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Campaign Name</label>
+                        <input type="text" id="campaignName" required
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                            placeholder="e.g., Ramadan Relief 2024">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Description</label>
+                        <textarea id="campaignDescription" rows="3" required
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Goal Amount (Rs.)</label>
+                        <input type="number" id="campaignGoal" required min="1" step="0.01"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Deadline</label>
+                        <input type="date" id="campaignDeadline" required
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <button type="submit" 
+                        class="w-full bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700 transition-smooth font-semibold">
+                        <i class="fas fa-check mr-2"></i>Create Campaign
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Donors List -->
+        <div class="bg-white rounded-lg card-shadow p-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">
+                <i class="fas fa-users text-blue-600 mr-2"></i>Donors List
+            </h2>
+            <div id="donorsList" class="space-y-4">
+                <p class="text-gray-500 text-center py-8">Loading donors...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module">
+        // Get base path for GitHub Pages
+        function getBasePath() {
+            const path = window.location.pathname;
+            const parts = path.split('/').filter(p => p && !p.includes('.html'));
+            return parts.length > 0 ? '/' + parts.join('/') : '';
+        }
+        
+        function getModulePath(modulePath) {
+            const basePath = getBasePath();
+            const cleanPath = modulePath.replace(/^\.?\//, '');
+            return basePath ? `${basePath}/${cleanPath}` : `./${cleanPath}`;
+        }
+        
+        // Fix CSS path
+        const basePath = getBasePath();
+        if (basePath) {
+            const styleLink = document.getElementById('styleCSS');
+            if (styleLink) styleLink.href = `${basePath}/css/style.css`;
+        }
+        
+        // Import modules
+        await import(getModulePath('js/firebase-config.js'));
+        await import(getModulePath('js/utils.js')); // Import utils for path helpers
+        await import(getModulePath('js/auth.js'));
+        await import(getModulePath('js/admin.js'));
+    </script>
+</body>
+</html>
+
